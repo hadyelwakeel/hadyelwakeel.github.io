@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-100 -100 200 200"><defs>
+<linearGradient id="gold" x2=".4" y2=".9"><stop stop-color="#663516"/><stop offset=".3" stop-color="#fff2a3"/><stop offset=".5" stop-color="#9a5b22"/><stop offset=".82" stop-color="#fbc871"/><stop offset="1" stop-color="#5a2b14"/></linearGradient>
+<radialGradient id="face"><stop stop-color="#ffedb7"/><stop offset=".8" stop-color="#ebc686"/><stop offset="1" stop-color="#764115"/></radialGradient>
+<g id="arrow"><path d="M-11 0L0-63 11 0" fill="#fae7b1" stroke="#412818"/><path d="M0 0V-63L11 0" fill="#361b12"/></g></defs>
+<circle r="96" fill="url(#gold)" stroke="#3b1d12" stroke-width="3"/><circle r="84" fill="url(#face)" stroke="#331911" stroke-width="4"/><circle r="75" fill="none" stroke="#39210f" stroke-width="6" stroke-dasharray="1.2 4.69"/><circle r="59" fill="none" stroke="#7f4626"/>
+<g fill="#402116" text-anchor="middle" font-family="serif" font-size="17" font-weight="bold"><text y="-58">N</text><text y="70">S</text><text x="65" y="6">E</text><text x="-65" y="6">W</text></g>
+<g transform="scale(.85)"><use href="#arrow"/><use href="#arrow" transform="rotate(90)"/><use href="#arrow" transform="rotate(180)"/><use href="#arrow" transform="rotate(270)"/><g transform="rotate(45) scale(.7)"><use href="#arrow"/><use href="#arrow" transform="rotate(90)"/><use href="#arrow" transform="rotate(180)"/><use href="#arrow" transform="rotate(270)"/></g></g>
+<g transform="rotate(25)"><path d="M-9 0L0-69 9 0Z" fill="#be361b"/><path d="M-9 0L0 69 9 0Z" fill="#193d48"/></g><circle r="8" fill="url(#gold)" stroke="#4e3213"/></svg>
