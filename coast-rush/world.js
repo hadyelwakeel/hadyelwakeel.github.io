@@ -50,7 +50,7 @@ $('#map').onclick=home;
 $('#prev').onclick=()=>select(level-1);$('#next').onclick=()=>select(level+1);
 for(let id of ['girl','chef','faris','kitty'])$('#'+id).onclick=()=>{kitty=id==='kitty';chef=id==='chef';faris=id==='faris';try{localStorage.rushKitty=+kitty;localStorage.rushFaris=+faris;localStorage.rushChef=+chef}catch{}select(level)};
 const pad=$('#pad'),stage=document.createElement('div');stage.id='archipelago';pad.append(stage);
-const countries=[[0,6],[1,5,12,13,14,22],[2,3,15,16],[4,21,23,24],[7],[8,9],[10],[11],[17],[18],[19],[20]];
+const countries=[[0,6],[1,5,12,13,14,22],[2,3,15,16],[4],[21],[23],[24],[7],[8,9],[10],[11],[17],[18],[19],[20]];
 const countryOf=i=>countries.findIndex(ids=>ids.includes(i));
 let selectedCountry=-1,movedAt=-1000;
 function part(parent,kind,tag='div'){
@@ -72,12 +72,24 @@ const zones=countries.map((ids,i)=>{
  const b=part(stage,'country','button'),model=part(b,'model art'+i),label=part(b,'caption','span');
  label.textContent=route[ids[0]][0];
  const flag=part(nav,'port','button');
- flag.textContent=['🇯🇵','🇸🇦','🇪🇬','🇮🇹','🇨🇳','🇦🇪','🇺🇸','🇧🇷','🇵🇸','🇱🇧','🇹🇳','🇲🇦'][i];
+ flag.textContent=['🇯🇵','🇸🇦','🇪🇬','🇮🇹','🇫🇷','🇷🇺','🇳🇱','🇨🇳','🇦🇪','🇺🇸','🇧🇷','🇵🇸','🇱🇧','🇹🇳','🇲🇦'][i];
  flag.setAttribute('aria-label',label.textContent);
  b.onclick=()=>{if(performance.now()-movedAt<320)return;if(i!==selectedCountry)chooseCountry(i);else if(ids.length>1)select(ids[(ids.indexOf(level)+1)%ids.length])};
  flag.onclick=()=>chooseCountry(i);
  return {ids,b,label,flag}
 });
+const globeStages=route.map(v=>({lat:v[3],lon:v[2],country:v[0]}));
+const countryLon={};countries.forEach(ids=>{const n=route[ids[0]][0];countryLon[n]=ids.reduce((s,i)=>s+route[i][2],0)/ids.length});
+let globe=null;
+try{
+ globe=Globe.mount(pad,{texture:'globe.png',mask:'globe-mask.png',stages:globeStages,onPick:h=>{
+  let bi=-1,bd=1e9;
+  globeStages.forEach((s,i)=>{const dl=Math.abs(((s.lon-h.lon+540)%360)-180),da=Math.abs(s.lat-h.lat);const d=Math.hypot(dl*Math.cos(h.lat*Math.PI/180),da);if(d<bd){bd=d;bi=i}});
+  if(bi>=0&&bd<24)chooseCountry(countryOf(bi));
+ }});
+ document.documentElement.classList.add('globeview');
+ const st=document.createElement('div');st.className='globe-stand';pad.append(st);
+}catch(e){}
 const markers=route.map((v,i)=>{
  const b=part(cities,'city','button');b.onclick=()=>select(i);return b
 });
@@ -111,6 +123,7 @@ function focusMap(){
  });
  const locked=level>unlocked&&!practice;
  title.textContent=route[level][0];
+ if(globe){const cn=route[level][0];globe.setSelected(cn);if(changed)globe.focus(countryLon[cn]||0)}
  halo.hidden=spot.hidden=locked;
  if(changed&&spot.animate)spot.animate([{opacity:0,transform:'translateY(-14%)'},{opacity:1,transform:'none'}],{duration:630});
 }

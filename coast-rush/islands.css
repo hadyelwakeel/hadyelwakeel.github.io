@@ -79,3 +79,20 @@
 .port{width:7.35cqw;height:7.35cqw;font-size:4.65cqw}
 .art8,.art9,.art10,.art11{inset:5% 2%;border:1.3cqw solid #e9bc68;border-radius:50%;background-position:50% 22%;background-size:cover;box-shadow:inset 0 0 0 .5cqw #603d27,0 1.1cqw #765128}
 .art8{background-image:url(quds.png)}.art9{background-image:url(beirut.png)}.art10{background-image:url(tunis.png)}.art11{background-image:url(marrakech.png)}
+
+/* ---- world globe stage selector ---- */
+.globeview #pad{background:
+ radial-gradient(58% 34% at 50% 22%,#ffbb5c33,transparent 72%),
+ radial-gradient(26% 18% at 14% 10%,#ffc46e2e,transparent 72%),
+ radial-gradient(24% 16% at 86% 16%,#78beff22,transparent 72%),
+ radial-gradient(20% 14% at 80% 74%,#ffaa5022,transparent 72%),
+ linear-gradient(#181109,#0b0a08 58%,#070707)}
+.globeview .chart,.globeview .compass,.globeview .ship,.globeview .halo,.globeview .country,.globeview .ports,.globeview #riderSpot{display:none}
+.globe-wrap{position:absolute;left:50%;top:5%;width:78%;aspect-ratio:1;transform:translateX(-50%)}
+.globe-canvas,.globe-dots{position:absolute;inset:0;width:100%;height:100%;border-radius:50%}
+.globe-canvas{filter:drop-shadow(0 2.4cqw 2.2cqw #000b) saturate(1.05)}
+.globe-dots{pointer-events:none}
+.globe-stand{position:absolute;left:50%;top:calc(5% + 72cqw);width:58%;height:5cqw;transform:translateX(-50%);
+ background:radial-gradient(50% 50% at 50% 50%,#000000cc,#00000055 45%,transparent 72%);filter:blur(.6cqw)}
+.globeview .atlasTitle{top:63%}
+.globeview .cities{inset:auto 0 22%}
