@@ -80,19 +80,33 @@
 .art8,.art9,.art10,.art11{inset:5% 2%;border:1.3cqw solid #e9bc68;border-radius:50%;background-position:50% 22%;background-size:cover;box-shadow:inset 0 0 0 .5cqw #603d27,0 1.1cqw #765128}
 .art8{background-image:url(quds.png)}.art9{background-image:url(beirut.png)}.art10{background-image:url(tunis.png)}.art11{background-image:url(marrakech.png)}
 
-/* ---- world globe stage selector ---- */
-.globeview #pad{background:
- radial-gradient(58% 34% at 50% 22%,#ffbb5c33,transparent 72%),
- radial-gradient(26% 18% at 14% 10%,#ffc46e2e,transparent 72%),
- radial-gradient(24% 16% at 86% 16%,#78beff22,transparent 72%),
- radial-gradient(20% 14% at 80% 74%,#ffaa5022,transparent 72%),
- linear-gradient(#181109,#0b0a08 58%,#070707)}
+/* ---- clay globe map (AI art views) ---- */
+.globeview #pad{background:#0a0806;overflow:hidden}
 .globeview .chart,.globeview .compass,.globeview .ship,.globeview .halo,.globeview .country,.globeview .ports,.globeview #riderSpot{display:none}
-.globe-wrap{position:absolute;left:50%;top:5%;width:78%;aspect-ratio:1;transform:translateX(-50%)}
-.globe-canvas,.globe-dots{position:absolute;inset:0;width:100%;height:100%;border-radius:50%}
-.globe-canvas{filter:drop-shadow(0 2.4cqw 2.2cqw #000b) saturate(1.05)}
-.globe-dots{pointer-events:none}
-.globe-stand{position:absolute;left:50%;top:calc(5% + 72cqw);width:58%;height:5cqw;transform:translateX(-50%);
- background:radial-gradient(50% 50% at 50% 50%,#000000cc,#00000055 45%,transparent 72%);filter:blur(.6cqw)}
-.globeview .atlasTitle{top:63%}
-.globeview .cities{inset:auto 0 22%}
+.mapstage{position:absolute;inset:0;overflow:hidden;touch-action:pan-y}
+.artbox{position:absolute;left:50%;top:52.5%;width:112%;aspect-ratio:1086/1448;transform:translate(-50%,-50%) translateX(var(--dx,0))}
+.view{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .42s ease;pointer-events:none}
+.view.on{opacity:1}
+.pins{position:absolute;inset:0}
+.pin{position:absolute;transform:translate(-50%,-50%);display:flex;align-items:center;gap:.6cqw;padding:0;background:none;border:0;transition:opacity .3s}
+.pin i{display:block;width:2.4cqw;height:2.4cqw;border-radius:50%;background:#ffe4a4;box-shadow:0 0 2cqw .9cqw #ffb545aa,0 0 0 .45cqw #fff3c7}
+.pin b,.pin em{display:none}
+.pin.sel{background:linear-gradient(180deg,#ffe6ae,#e9a52c);border:.35cqw solid #fff6dc;border-radius:6cqw;padding:.85cqw 2.1cqw;color:#3a2200;box-shadow:0 .8cqw 2cqw #0008,0 0 3cqw #ffc26688}
+.pin.sel b{display:inline;font:bold 3cqw Arial;white-space:nowrap}
+.pin.sel em{display:inline;font:normal 2.5cqw Arial;opacity:.78;white-space:nowrap}
+.pin.sel i{width:1.6cqw;height:1.6cqw}
+.pin.off{opacity:0;pointer-events:none}
+.globeview .atlasTitle{top:2.2%;left:50%;transform:translateX(-50%);background:linear-gradient(#1e1710f2,#0d0a07f2);
+ border:.3cqw solid #f0c07188;border-radius:5cqw;padding:1.1cqw 3.6cqw;display:flex;gap:1.5cqw;align-items:center;font-size:4.4cqw;box-shadow:0 1cqw 2.4cqw #0009}
+.globeview .atlasTitle b{font:bold 4.6cqw Arial;color:#ffe6b8}
+.globeview .atlasTitle span{font:3cqw Arial;color:#ffd79a;opacity:.9}
+.globeview .cities{inset:auto 0 2.5%;z-index:6;justify-content:flex-start;overflow-x:auto;gap:2cqw;padding:0 3cqw 1cqw;scrollbar-width:none}
+.globeview .cities::-webkit-scrollbar{display:none}
+.globeview .city[hidden],.globeview .cities.saudi .city[hidden]{display:none}
+.globeview .city,.globeview .cities.saudi .city{flex:0 0 auto;width:26cqw;min-width:0;padding:0;border-radius:2.6cqw;overflow:hidden;
+ background:#171210;border:.35cqw solid #f5cf8f66;display:block;white-space:normal}
+.globeview .city img{width:100%;height:11.5cqw;object-fit:cover;display:block}
+.globeview .city span{display:block;padding:.8cqw .5cqw 1cqw;font:bold 2.8cqw Arial;text-align:center;color:#fff2d8}
+.globeview .city[aria-current=true]{border-color:#ffd07a;box-shadow:0 0 0 .5cqw #ffd07a66;background:#221a13}
+.globeview .cities.saudi{gap:2cqw}
+.globeview #go{background:linear-gradient(#8ff0b3,#25b364);color:#04310f;font-weight:800;border-color:#bff7d2;box-shadow:0 1cqw 2.4cqw #25b36455}

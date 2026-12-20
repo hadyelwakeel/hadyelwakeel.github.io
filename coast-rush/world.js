@@ -78,20 +78,23 @@ const zones=countries.map((ids,i)=>{
  flag.onclick=()=>chooseCountry(i);
  return {ids,b,label,flag}
 });
-const globeStages=route.map(v=>({lat:v[3],lon:v[2],country:v[0]}));
-const countryLon={};countries.forEach(ids=>{const n=route[ids[0]][0];countryLon[n]=ids.reduce((s,i)=>s+route[i][2],0)/ids.length});
-let globe=null;
+const PINCOORD={'المغرب':[0,27.5,37.6],'تونس':[0,38,38.5],'فرنسا':[0,37.5,21.2],'إيطاليا':[0,46.9,24.6],'هولندا':[0,38.3,14.2],
+'روسيا':[0,66,12.5],'لبنان':[0,63.5,31.5],'فلسطين':[0,65.5,34.5],'مصر':[0,46,41.5],'السعودية':[0,72,41],'الإمارات':[0,84.5,46],
+'الصين':[1,46,35],'اليابان':[1,74,34],'أمريكا':[2,50.3,31.1],'البرازيل':[2,63.6,52.1]};
+const arNum=n=>String(n).replace(/[0-9]/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+const stagesOf=name=>route.map((r,i)=>i).filter(i=>route[i][0]===name);
+let gmap=null;
 try{
- globe=Globe.mount(pad,{texture:'globe.png',mask:'globe-mask.png',stages:globeStages,onPick:h=>{
-  let bi=-1,bd=1e9;
-  globeStages.forEach((s,i)=>{const dl=Math.abs(((s.lon-h.lon+540)%360)-180),da=Math.abs(s.lat-h.lat);const d=Math.hypot(dl*Math.cos(h.lat*Math.PI/180),da);if(d<bd){bd=d;bi=i}});
-  if(bi>=0&&bd<24)chooseCountry(countryOf(bi));
- }});
+ gmap=GlobeMap.mount(pad,{
+  views:[{src:'globe-africa.jpg'},{src:'globe-asia.jpg'},{src:'globe-americas.jpg'}],
+  pins:Object.keys(PINCOORD).map(n=>({country:n,view:PINCOORD[n][0],x:PINCOORD[n][1],y:PINCOORD[n][2],count:stagesOf(n).length,open:stagesOf(n).some(i=>i<=unlocked)})),
+  onPick:n=>chooseCountry(countries.findIndex(ids=>route[ids[0]][0]===n))
+ });
  document.documentElement.classList.add('globeview');
- const st=document.createElement('div');st.className='globe-stand';pad.append(st);
 }catch(e){}
+
 const markers=route.map((v,i)=>{
- const b=part(cities,'city','button');b.onclick=()=>select(i);return b
+ const b=part(cities,'city','button');b.innerHTML='<img alt="" src="thumbs/'+route[i][4]+'.jpg"><span></span>';b.onclick=()=>select(i);return b
 });
 for(let dir of [-1,1]){
  const arrow=part(pad,'turn '+(dir<0?'back':'forward'),'button');
@@ -118,12 +121,12 @@ function focusMap(){
    b.hidden=countryOf(i)!==idx;
    const open=i<=unlocked||i===level&&practice;
    b.className='city '+(open?'lit':'dim');
-   b.textContent=(records[i]===750?'✓ ':open?'':'🔒 ')+route[i][1];
+   b.querySelector('span').textContent=(records[i]===750?'✓ ':open?'':'🔒 ')+route[i][1];
    b.setAttribute('aria-current',String(i===level))
  });
  const locked=level>unlocked&&!practice;
- title.textContent=route[level][0];
- if(globe){const cn=route[level][0];globe.setSelected(cn);if(changed)globe.focus(countryLon[cn]||0)}
+ title.innerHTML='<b>'+route[level][0]+'</b><span>•  '+arNum(stagesOf(route[level][0]).length)+' مدن</span>';
+ if(gmap){const cn=route[level][0],n=stagesOf(cn).length;gmap.setSelected(cn,n);if(changed)gmap.focus(cn)}
  halo.hidden=spot.hidden=locked;
  if(changed&&spot.animate)spot.animate([{opacity:0,transform:'translateY(-14%)'},{opacity:1,transform:'none'}],{duration:630});
 }
@@ -154,3 +157,4 @@ function world(){
  miniG.clearRect(0,0,252,324);
  miniG.save();miniG.translate(126,295);miniG.scale(.395,.395);renderRider(0,0,miniG);miniG.restore()
 }
+if(gmap){pad.onpointerdown=pad.onpointermove=pad.onpointerup=pad.onpointercancel=null}
