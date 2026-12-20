@@ -2,8 +2,8 @@ const crossingReady=ready(wildlife);
 let practice=false;
 const comboDemo=new URLSearchParams(location.search).get('demo')==='combo';
 const railDemo=new URLSearchParams(location.search).get('demo')==='rail';
-const route=[['اليابان','كاماكورا',139,35,'coast'],['السعودية','جدّة',39,21,'stage1'],['مصر','إسكندرية',30,31,'stage2'],['مصر','القاهرة · الأهرامات',31,30,'stage4'],['إيطاليا','بوزيتانو',14,41,'stage3'],['السعودية','الرياض',46.7,24.7,'riyadh'],['اليابان','طوكيو',139.7,35.7,'tokyo'],['الصين','سور الصين العظيم',116,40,'china'],['الإمارات','دبي',55,25,'dubai'],['الإمارات','أبوظبي',54,24,'abudhabi'],['أمريكا','نيويورك',-74,40.71,'nyc'],['البرازيل','ريو دي جانيرو',-43.17,-22.91,'rio'],['السعودية','تبوك',36.57,28.38,'tabuk'],['السعودية','المدينة المنورة',39.61,24.47,'madinah'],['السعودية','الدمام',50.1,26.43,'dammam'],['مصر','الأقصر',32.64,25.69,'luxor'],['مصر','أسوان',32.9,24.1,'aswan'],['فلسطين','القدس',35.22,31.78,'quds'],['لبنان','بيروت',35.5,33.9,'beirut'],['تونس','تونس',10.18,36.8,'tunis'],['المغرب','مراكش',-8,31.63,'marrakech'],['فرنسا','باريس',2.35,48.86,'paris'],['السعودية','جازان',42.55,16.89,'jazan'],['روسيا','موسكو',37.62,55.75,'moscow']];
-const demo=({combo:0,rail:0,jeddah:1,alex:2,italy:4,cairo:3,riyadh:5,tokyo:6,china:7,dubai:8,abudhabi:9,nyc:10,usa:10,rio:11,brazil:11,tabuk:12,medina:13,madinah:13,dammam:14,luxor:15,aswan:16,quds:17,palestine:17,beirut:18,tunis:19,marrakech:20,paris:21,jazan:22,moscow:23})[new URLSearchParams(location.search).get('demo')];
+const route=[['اليابان','كاماكورا',139,35,'coast'],['السعودية','جدّة',39,21,'stage1'],['مصر','إسكندرية',30,31,'stage2'],['مصر','القاهرة · الأهرامات',31,30,'stage4'],['إيطاليا','بوزيتانو',14,41,'stage3'],['السعودية','الرياض',46.7,24.7,'riyadh'],['اليابان','طوكيو',139.7,35.7,'tokyo'],['الصين','سور الصين العظيم',116,40,'china'],['الإمارات','دبي',55,25,'dubai'],['الإمارات','أبوظبي',54,24,'abudhabi'],['أمريكا','نيويورك',-74,40.71,'nyc'],['البرازيل','ريو دي جانيرو',-43.17,-22.91,'rio'],['السعودية','تبوك',36.57,28.38,'tabuk'],['السعودية','المدينة المنورة',39.61,24.47,'madinah'],['السعودية','الدمام',50.1,26.43,'dammam'],['مصر','الأقصر',32.64,25.69,'luxor'],['مصر','أسوان',32.9,24.1,'aswan'],['فلسطين','القدس',35.22,31.78,'quds'],['لبنان','بيروت',35.5,33.9,'beirut'],['تونس','تونس',10.18,36.8,'tunis'],['المغرب','مراكش',-8,31.63,'marrakech'],['فرنسا','باريس',2.35,48.86,'paris'],['السعودية','جازان',42.55,16.89,'jazan'],['روسيا','موسكو',37.62,55.75,'moscow'],['هولندا','أمستردام',4.9,52.37,'holland']];
+const demo=({combo:0,rail:0,jeddah:1,alex:2,italy:4,cairo:3,riyadh:5,tokyo:6,china:7,dubai:8,abudhabi:9,nyc:10,usa:10,rio:11,brazil:11,tabuk:12,medina:13,madinah:13,dammam:14,luxor:15,aswan:16,quds:17,palestine:17,beirut:18,tunis:19,marrakech:20,paris:21,jazan:22,moscow:23,holland:24})[new URLSearchParams(location.search).get('demo')];
 function coastal(){return level<3||level===4||level===10||level===11||[14,16,18,19].includes(level)}
 
 let records=[best,0,0,0,0],chef=false,level=0,unlocked=0,yaw=0,drag=null;
@@ -50,7 +50,7 @@ $('#map').onclick=home;
 $('#prev').onclick=()=>select(level-1);$('#next').onclick=()=>select(level+1);
 for(let id of ['girl','chef','faris','kitty'])$('#'+id).onclick=()=>{kitty=id==='kitty';chef=id==='chef';faris=id==='faris';try{localStorage.rushKitty=+kitty;localStorage.rushFaris=+faris;localStorage.rushChef=+chef}catch{}select(level)};
 const pad=$('#pad'),stage=document.createElement('div');stage.id='archipelago';pad.append(stage);
-const countries=[[0,6],[1,5,12,13,14,22],[2,3,15,16],[4,21,23],[7],[8,9],[10],[11],[17],[18],[19],[20]];
+const countries=[[0,6],[1,5,12,13,14,22],[2,3,15,16],[4,21,23,24],[7],[8,9],[10],[11],[17],[18],[19],[20]];
 const countryOf=i=>countries.findIndex(ids=>ids.includes(i));
 let selectedCountry=-1,movedAt=-1000;
 function part(parent,kind,tag='div'){

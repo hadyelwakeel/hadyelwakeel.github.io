@@ -54,21 +54,37 @@ function warmNextSheet(frame){
  const im=sheets[next];
  if(im&&im.complete&&im.decode)im.decode().catch(()=>{})
 }
+function chaseZoom(){return level===24?1.45:1}
+const runImgs=[0,1,2,3,4,5,6,7].map(i=>{const im=new Image();im.src='run'+i+'.png';return im});
 function renderRider(X,Y,g=c.getContext('2d')){
  if(mode==='lost'&&!kitty)return stumbleRider(X,Y,g);
  if(kitty)return catRider(X,Y,g);
  if(faris||chef)return mountedRider(X,Y,g);
  if(grind||drop)return railRider(X,Y);
  Y-=railLift();
+ if(level===24){
+  const im=runImgs[Math.floor(rideTime*13)%8];
+  if(im&&im.naturalWidth){
+   const rsc=0.64,rw=im.naturalWidth*rsc,rh=im.naturalHeight*rsc,st=rideTime*2*Math.PI*1.55;
+   g.save();
+   g.translate(X-15*x,Y-h*jumpPeak()-Math.abs(Math.sin(st))*5);
+   g.globalAlpha=.28;ellipse(6,-2,rw*0.30,11,'#241505');g.globalAlpha=1;
+   g.rotate(.10*tilt-.03*x+Math.sin(st)*.035);
+   g.drawImage(im,-rw/2,-rh,rw,rh);
+   g.restore();
+   return
+  }
+ }
  const jump=act==='jump',active=!!act;
 
  const frame=active?phase(age,jump?ollie:duck):Math.floor(rideTime*24)%144;
  if(!active)warmNextSheet(frame);
  const sw=active?408:360,sh=active?514:490,idx=(active?12:0)+Math.floor(frame/12);
- const sc=mode==='menu'?1.65:1.40*skaterScale;
+ const sc=(mode==='menu'?1.65:1.40*skaterScale)*(mode==='menu'?1:chaseZoom());
  const bottom=active?wheels[frame]:456;
  const center=active?204-(jump?Math.min(1,age*5,(1-age)*5)*17:0):180;
- g.save();g.translate(X-15*x,Y-h*jumpPeak());g.rotate(.115*tilt-.032*x);
+ const heavy=level===24&&!active&&mode==='play';const stride=heavy?Math.sin(rideTime*7.6):0;
+ g.save();g.translate(X-15*x,Y-h*jumpPeak()-(heavy?Math.abs(stride)*9:0));g.rotate(.115*tilt-.032*x+(heavy?stride*.032:0));if(heavy)g.scale(1+Math.abs(stride)*.025,1-Math.abs(stride)*.035);
  g.drawImage(sheets[idx],(frame%4)*sw,Math.floor(frame%12/4)*sh,sw,sh,-center*sc,-bottom*sc,sw*sc,sh*sc);
  g.restore()
 }
@@ -206,7 +222,7 @@ else if(o.high){
 }
 else{for(let i of [-78,78]){g.fillStyle='#49362d';g.fillRect(i-8,-118,16,118);g.fillRect(i-25,-10,50,11)}g.fillStyle='#8e371c';g.fillRect(-107,-119,214,71);g.fillStyle='#ef5720';g.fillRect(-107,-125,214,65);g.fillStyle='#fff5d9';for(let i=-106;i<78;i+=53){g.beginPath();g.moveTo(i,-62);g.lineTo(i+25,-62);g.lineTo(i+51,-123);g.lineTo(i+26,-123);g.fill()}}
 g.restore()}
-function speedHint(o){return (11+Math.min(level,14)*.45+d*.012)*(o&&o.high ? .64 : .86)} function draw(){if(mode==='menu')return world();g.setTransform(pixelScale,0,0,pixelScale,0,0);if(backdrop)g.clearRect(0,0,500,890);camera();paintPanorama();palmsAndBirds();if(level===2)corniche();else passingSides();if(coastal())sea();
+function speedHint(o){return (11+Math.min(level,14)*.45+d*.012)*(o&&o.high ? .64 : .86)} function draw(){if(mode==='menu')return world();g.setTransform(pixelScale,0,0,pixelScale,0,0);if(backdrop)g.clearRect(0,0,500,890);scenePan=level===24?x*.76*laneWidthNow()*500/900+Math.sin(rideTime*4.6)*2.6:0;sceneBob=level===24?(Math.sin(rideTime*12)+.35*Math.sin(rideTime*24))*13:0;g.translate(-scenePan,sceneBob);camera();paintPanorama();palmsAndBirds();if(level===2)corniche();else passingSides();if(coastal())sea();
 else if(level===6||level===7){
  for(let i=0;i<56;i++){
  let a=i*7.42+breeze*(1+i%3*.2),u=(i*157+breeze*28+20*Math.sin(a*.67))%560-30,w=(i*79+breeze*(28+i%6*5))%945-24;
@@ -215,7 +231,7 @@ else if(level===6||level===7){
 }else for(let i=0;i<75;i++)ellipse((i*131+breeze*42)%510,(i*73+breeze*6)%650+215,1+i%4,.85,'#ffe4a977');
 g.restore();g.save();g.scale(500/900,500/900);road();
 for(let i=items.length-1;i>=0;i--)drawItem(items[i]);
-let X=450+laneWidthNow()*x,Y=1427;g.save();g.translate(X,Y);g.globalAlpha=grind ? .25:1-h*.42;if(kitty||faris||chef)g.scale(.59,.59);else g.scale(skaterScale,skaterScale);g.scale(1-.18*h,1-.18*h);g.rotate(-.24);ellipse(28,-9,143,27,'#112d4277');ellipse(98,-28,103,34,'#122f4477');g.restore();
+let X=450+laneWidthNow()*x,Y=1427;g.save();g.translate(X,Y);g.globalAlpha=grind ? .25:1-h*.42;if(kitty||faris||chef)g.scale(.59,.59);else g.scale(skaterScale*chaseZoom(),skaterScale*chaseZoom());g.scale(1-.18*h,1-.18*h);g.rotate(-.24);if(level!==24){ellipse(28,-9,143,27,'#112d4277');ellipse(98,-28,103,34,'#122f4477');}g.restore();
 if(faris||chef)hoofDust(g,X,Y);
 renderRider(X,Y);
 if(mode==='play'){const danger=[null,null,null];
