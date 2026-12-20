@@ -39,7 +39,7 @@ function select(i){
  $('small').textContent=practice?'تدريب • من غير حفظ النتيجة':lock?'خلّص مرحلة '+route[level-1][1]+' الأول':(best===750?'✓ خلصت المرحلة':'أفضل مسافة '+best+' م')+'   •   ٧٥٠ متر';
  go.disabled=true;go.textContent=lock?'🔒 مقفولة':'تحميل…';
  if(!lock)requestScene();
- if(!lock)Promise.all([ready(pics[level]),crossingReady,...(kitty?[]:[stumbleReady]),...(kitty?[catReady]:faris?[mountReady]:chef?[henReady]:[...railFrames.map(ready),...loaded])]).then(()=>{if(stamp===token&&mode==='menu'){prepareScene();go.disabled=false;go.textContent=practice&&comboDemo?'جرّب الزحلقة والنط':practice&&railDemo?'جرّب السور ◀':practice?'جرّب '+(level===3?'الأهرامات':route[level][1])+' ◀':'ابدأ النزلة  ◀'}}).catch(()=>{if(stamp===token){go.textContent='إعادة التحميل';go.disabled=false;go.onclick=()=>location.reload()}})
+ if(!lock)Promise.all([ready(pics[level]),...(level===5?[loadRiyadh()]:[]),crossingReady,...(kitty?[]:[stumbleReady]),...(kitty?[catReady]:faris?[mountReady]:chef?[henReady]:[...railFrames.map(ready),...loaded])]).then(()=>{if(stamp===token&&mode==='menu'){prepareScene();go.disabled=false;go.textContent=practice&&comboDemo?'جرّب الزحلقة والنط':practice&&railDemo?'جرّب السور ◀':practice?'جرّب '+(level===3?'الأهرامات':route[level][1])+' ◀':'ابدأ النزلة  ◀'}}).catch(()=>{if(stamp===token){go.textContent='إعادة التحميل';go.disabled=false;go.onclick=()=>location.reload()}})
 }
 function home(initial){stopCue();if(backdrop)backdrop.hidden=true;
  $('h1').innerHTML='COAST<br><em>RUSH</em>';resetRail();mode='menu';panel.hidden=false;panel.className='home';act='';x=l=h=tilt=d=rideTime=0;

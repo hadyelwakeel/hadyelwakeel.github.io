@@ -17,7 +17,7 @@ section:not(.home) #globe,.home #map{display:none}
 .home #mix{top:1%}.home #mix button{padding:1.1cqw 3cqw}.home #people button{padding-block:1.25cqw}.home #people{margin-top:2cqw}#pick #next,#pick #prev{direction:ltr}.home h1{margin-top:15%}
 </style><link rel="stylesheet" href="islands.css?v=trip21"><link rel="preload" as="image" href="atlas.png">
 <main><canvas width="720" height="1280"></canvas><header><b id="meters">0 / 750 m</b><b id="speed">40 km/h</b><b id="score">★ 0</b><button id="pause" aria-label="إيقاف">Ⅱ</button></header><div id="bar"><div id="fill"></div></div><section class="home"><div id="mix"><button id="music"></button><button id="sound"></button></div><h1 dir="ltr">COAST<br><em>RUSH</em></h1><div id="globe"><div id="pad"></div><div id="pick"><div id="shot"><span id="nation"></span><b id="town"></b></div><button aria-label="السابق" id="prev">❯</button><button aria-label="التالي" id="next">❮</button><div id="people"><button id="girl">البنت</button><button id="chef">الشيف</button><button id="faris">الفارس</button><button id="kitty">القط</button></div></div></div><footer><p>يمين وشمال للتوجيه • فوق للقفز • تحت للزحلقة</p><button id="go" disabled>تحميل…</button><button id="map">الخريطة</button><small></small></footer></section></main>
-<script src="downhill.js?v=trip21"></script><script src="breeze.js?v=trip21"></script><script src="coast.js?v=trip21"></script><script>
+<script src="downhill.js?v=riyadh34"></script><script src="breeze.js?v=riyadh34"></script><script src="coast.js?v=riyadh34"></script><script src="riyadh-v34.js"></script><script>
 const $=s=>document.querySelector(s),c=$('canvas'),g=c.getContext('2d'),bg=new Image(),hero=new Image(),panel=$('section'),go=$('#go');
 controls();
 let act='',age=0,rideTime=0;
@@ -222,7 +222,7 @@ else if(o.high){
 }
 else{for(let i of [-78,78]){g.fillStyle='#49362d';g.fillRect(i-8,-118,16,118);g.fillRect(i-25,-10,50,11)}g.fillStyle='#8e371c';g.fillRect(-107,-119,214,71);g.fillStyle='#ef5720';g.fillRect(-107,-125,214,65);g.fillStyle='#fff5d9';for(let i=-106;i<78;i+=53){g.beginPath();g.moveTo(i,-62);g.lineTo(i+25,-62);g.lineTo(i+51,-123);g.lineTo(i+26,-123);g.fill()}}
 g.restore()}
-function speedHint(o){return (11+Math.min(level,14)*.45+d*.012)*(o&&o.high ? .64 : .86)} function draw(){if(mode==='menu')return world();g.setTransform(pixelScale,0,0,pixelScale,0,0);if(backdrop)g.clearRect(0,0,500,890);scenePan=level===24?x*.76*laneWidthNow()*500/900+Math.sin(rideTime*4.6)*2.6:0;sceneBob=level===24?(Math.sin(rideTime*12)+.35*Math.sin(rideTime*24))*13:0;g.translate(-scenePan,sceneBob);camera();paintPanorama();palmsAndBirds();if(level===2)corniche();else passingSides();if(coastal())sea();
+function speedHint(o){return (11+Math.min(level,14)*.45+d*.012)*(o&&o.high ? .64 : .86)} function draw(){if(mode==='menu')return world();g.setTransform(pixelScale,0,0,pixelScale,0,0);if(backdrop)g.clearRect(0,0,500,890);scenePan=level===24?x*.76*laneWidthNow()*500/900+Math.sin(rideTime*4.6)*2.6:0;sceneBob=level===24?(Math.sin(rideTime*12)+.35*Math.sin(rideTime*24))*13:0;g.translate(-scenePan,sceneBob);const newRiyadh=level===5&&riyadhComplete;if(newRiyadh){g.save();paintRiyadh()}else{camera();paintPanorama();palmsAndBirds();if(level===2)corniche();else passingSides();}if(coastal())sea();
 else if(level===6||level===7){
  for(let i=0;i<56;i++){
  let a=i*7.42+breeze*(1+i%3*.2),u=(i*157+breeze*28+20*Math.sin(a*.67))%560-30,w=(i*79+breeze*(28+i%6*5))%945-24;
@@ -293,4 +293,4 @@ function ready(img){
  img.pendingLoad=new Promise((ok,fail)=>{img.onload=()=>{if(img.decode&&!sheets.includes(img))img.decode().then(ok,ok);else ok()};img.onerror=fail});
  return img.pendingLoad
 }
-</script><script src="faris.js"></script><script src="cat.js"></script><script src="world.js?v=trip21"></script><script>home(Number.isInteger(demo)?demo:unlocked);requestAnimationFrame(loop)</script></html>
+</script><script src="faris.js"></script><script src="cat.js"></script><script src="world.js?v=riyadh34"></script><script>home(Number.isInteger(demo)?demo:unlocked);requestAnimationFrame(loop)</script></html>

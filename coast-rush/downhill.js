@@ -24,7 +24,7 @@ function stripe(a,b,lane,half,color){
 }
 function roadside(z,k,side){
  if(side===1&&sponsorStops.has(k))return sponsorBoard(z);
- const [X,Y,s]=proj(z,side*1.69);
+ const [X,Y,s]=proj(z,level===5&&riyadhComplete&&side<0?-2.03:side*1.69);
  if(s<.055)return;
  g.save();g.translate(X,Y);g.scale(s,s);g.globalAlpha=Math.min(1,(s-.055)*8);
  ellipse(14,0,25,6,'#37253c55');
@@ -42,16 +42,16 @@ function roadside(z,k,side){
 function road(){
  const dirt=level===24;const paint=dirt?'#7d512c40':level===6?'#ffe0b5cc':'#fff9d7cf';
  for(let side of [-1,1]){
-  stripe(-3,30,side*1.51,.046,dirt?'#6b452a2e':'#5e432a47');
-  stripe(-3,30,side*1.51,.029,dirt?'#9c6c3f4d':paint)
+  stripe(-3,30,level===5&&riyadhComplete&&side<0?-1.85:side*1.51,.046,dirt?'#6b452a2e':'#5e432a47');
+  stripe(-3,30,level===5&&riyadhComplete&&side<0?-1.85:side*1.51,.029,dirt?'#9c6c3f4d':paint)
  }
  for(let k=Math.floor((d+32)/2.5);k>=Math.floor((d-3)/2.5);k--){
   let z=k*2.5-d;if(z< -3)continue;
   const [X,Y,s]=proj(z,0);g.save();g.globalAlpha=Math.min(1,s*3);
-  g.strokeStyle='#49281038';g.lineWidth=2*s;g.beginPath();g.moveTo(proj(z,-1.5)[0],Y);g.lineTo(proj(z,1.5)[0],Y);g.stroke();
+  g.strokeStyle='#49281038';g.lineWidth=2*s;g.beginPath();g.moveTo(proj(z,level===5&&riyadhComplete?-1.84:-1.5)[0],Y);g.lineTo(proj(z,1.5)[0],Y);g.stroke();
   for(let side of [-1,1]){
    if(k%2===0)stripe(z,z+2.35,side*.5,.027,paint);
-   stripe(z,z+.68,side*1.51,.038,dirt?(k%2?'#a8784a3d':'#7d512c33'):k%2?'#ff9235':'#fffdeb');
+   stripe(z,z+.68,level===5&&riyadhComplete&&side<0?-1.85:side*1.51,.038,dirt?(k%2?'#a8784a3d':'#7d512c33'):k%2?'#ff9235':'#fffdeb');
    if(k%4===0&&k>0&&k<=300)roadside(z,k/4,side)
   }
   g.restore()
