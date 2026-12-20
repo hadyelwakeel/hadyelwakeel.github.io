@@ -1,5 +1,5 @@
 // Draw every surface feature in metres using the same perspective as the obstacles.
-const turns=[[645,810],[612,785],[599,738],[613,735],[621,796],[620,873],[625,868],[626,830],[585,751],[635,764],[628,818],[649,751],[587,748],[620,811],[598,735],[658,737],[618,680],[624,734],[645,687],[625,743],[633,748]];
+const turns=[[645,810],[612,785],[599,738],[613,735],[621,796],[620,873],[625,868],[626,830],[585,751],[635,764],[628,818],[649,751],[587,748],[620,811],[598,735],[658,737],[618,680],[624,734],[645,687],[625,743],[633,748],[618,760],[612,772],[616,758]];
 function cameraZoom(){return 1+.11*(1-Math.exp(-d/55))+.145*d/750}
 function camera(){
  const [cx,cy]=turns[level],zoom=cameraZoom();
@@ -10,7 +10,7 @@ const roadDepth=52;
 function proj(z,L){
  const [vx,vy]=turns[level],s=Math.max(0,1-z/roadDepth)/(1+z/10),f=Math.max(0,1-s);
  const bend=(level===0||level>=7?1.15:1.94),cx=450+(vx-450)*(s>1&&(level===0||level>=7)?-.7*(s-1):Math.pow(f,bend))+(-14*x+3.6*Math.sin(.04*d))*f;
- return [cx+laneWidth*L*s*(1+.17*f),vy+(1427-vy)*s-85*Math.max(0,1-d/16)**2*(1-s),s]
+ return [cx+laneWidthNow()*L*s*(1+.17*f),vy+(1427-vy)*s-85*Math.max(0,1-d/16)**2*(1-s),s]
 }
 function stripe(a,b,lane,half,color){
  const steps=Math.max(1,Math.ceil((b-a)/.95));
@@ -61,7 +61,7 @@ function road(){
   for(let j=0;j<2;j++)for(let i=0;i<18;i++)stripe(left+j*.52,left+(j+1)*.52,(i-8.5)/6,.084,(i+j)%2?'#fff7db':'#173047')
  }
 }
-const guidance=['اسحب يمين وشمال للتوجيه • فوق للنط • تحت للزحلقة','سنجاب بيقطع الطريق • انط فوقها أو غيّر مسارك','حاجزين جنب بعض • اختار المسار الفاضي','حاجز بعرض الطريق • انط مع السهم','بوابة كاملة • اسحب لتحت عشان تعدّي','سناجب أسرع وحواجز مزدوجة • راقب الأسهم','تحدّي طوكيو • بدّل بين النط والزحلقة','انط فوق الباندا على السور','راقب السناجب وغيّر مسارك','تحدّي أبوظبي • راقب الأسهم','نيويورك • خد بالك من السناجب','ريو • راقب الأرانب والحواجز','تبوك • انط فوق الحواجز وسط الجبال','المدينة المنورة • بدّل بين النط والزحلقة','كورنيش الدمام • راقب السناجب عند البحر','الأقصر • انط بين المعابد','أسوان • راقب الطريق جنب النيل','القدس • خليك مستعد للحواجز','بيروت • اتزلّق عند البوابة','تونس • راقب الأرانب','مراكش • آخر تحدّي في الرحلة'];
+const guidance=['اسحب يمين وشمال للتوجيه • فوق للنط • تحت للزحلقة','سنجاب بيقطع الطريق • انط فوقها أو غيّر مسارك','حاجزين جنب بعض • اختار المسار الفاضي','حاجز بعرض الطريق • انط مع السهم','بوابة كاملة • اسحب لتحت عشان تعدّي','سناجب أسرع وحواجز مزدوجة • راقب الأسهم','تحدّي طوكيو • بدّل بين النط والزحلقة','انط فوق الباندا على السور','راقب السناجب وغيّر مسارك','تحدّي أبوظبي • راقب الأسهم','نيويورك • خد بالك من السناجب','ريو • راقب الأرانب والحواجز','تبوك • انط فوق الحواجز وسط الجبال','المدينة المنورة • بدّل بين النط والزحلقة','كورنيش الدمام • راقب السناجب عند البحر','الأقصر • انط بين المعابد','أسوان • راقب الطريق جنب النيل','القدس • خليك مستعد للحواجز','بيروت • اتزلّق عند البوابة','تونس • راقب الأرانب','مراكش • آخر تحدّي في الرحلة','باريس • راقب الحواجز وسط الشوارع','جازان • راقب السناجب عند البحر','موسكو • راقب الحواجز عند الساحة'];
 function course(){
  resetRail();items=[];
  for(let i=0;i<30;i++){
@@ -95,7 +95,7 @@ const animals=[
  {name:'الفرخة',row:2,width:136,rate:13,feet:916},
  {name:'الأرنب',row:3,width:151,rate:11,feet:1218}
 ];
-function species(){return animals[[0,1,2,2,3,1,0,0,1,3,1,3,3,1,1,2,2,3,1,3,1][level]]}
+function species(){return animals[[0,1,2,2,3,1,0,0,1,3,1,3,3,1,1,2,2,3,1,3,1,1,1,1][level]]}
 function drawAnimal(o,z){
  const lane=crossingLane(o,z);
  if(Math.abs(lane)>2.25)return;
@@ -111,7 +111,10 @@ function drawAnimal(o,z){
  g.drawImage(wildlife,sx,sy,w,288,-w/2,sy-a.feet-hop,w,288);
  g.restore()
 }
-const laneWidth=272, railHeight=109,deckLift=railHeight-36;
+const laneWidthBase=272, railHeight=109,deckLift=railHeight-36;
+// Newer city stages ride a wider three-lane road; original stages keep their width.
+const wideRoad=new Set([18,21,22,23]);
+function laneWidthNow(){return wideRoad.has(level)?laneWidthBase*1.28:laneWidthBase}
 let grind=null,grindTime=0,drop=0,launch=0;
 const railFrames=Array.from({length:4},()=>new Image());
 function resetRail(){grind=null;drop=launch=grindTime=0}

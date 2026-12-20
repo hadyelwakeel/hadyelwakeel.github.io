@@ -215,7 +215,7 @@ else if(level===6||level===7){
 }else for(let i=0;i<75;i++)ellipse((i*131+breeze*42)%510,(i*73+breeze*6)%650+215,1+i%4,.85,'#ffe4a977');
 g.restore();g.save();g.scale(500/900,500/900);road();
 for(let i=items.length-1;i>=0;i--)drawItem(items[i]);
-let X=450+laneWidth*x,Y=1427;g.save();g.translate(X,Y);g.globalAlpha=grind ? .25:1-h*.42;if(kitty||faris||chef)g.scale(.59,.59);else g.scale(skaterScale,skaterScale);g.scale(1-.18*h,1-.18*h);g.rotate(-.24);ellipse(28,-9,143,27,'#112d4277');ellipse(98,-28,103,34,'#122f4477');g.restore();
+let X=450+laneWidthNow()*x,Y=1427;g.save();g.translate(X,Y);g.globalAlpha=grind ? .25:1-h*.42;if(kitty||faris||chef)g.scale(.59,.59);else g.scale(skaterScale,skaterScale);g.scale(1-.18*h,1-.18*h);g.rotate(-.24);ellipse(28,-9,143,27,'#112d4277');ellipse(98,-28,103,34,'#122f4477');g.restore();
 if(faris||chef)hoofDust(g,X,Y);
 renderRider(X,Y);
 if(mode==='play'){const danger=[null,null,null];
@@ -224,7 +224,7 @@ if(mode==='play'){const danger=[null,null,null];
    const pos=obj.L+1;
    if(!danger[pos]||danger[pos].z>obj.z)danger[pos]=obj
  }
- for(let o of danger){if(!o||o.z-d>=speedHint(o)*1.45)continue;let a=450+laneWidth*o.L;if(o.L===l&&act===(o.high?'slide':'jump')&&o.z-d<speedHint(o))continue;g.globalAlpha=Math.min(o.z-d<speedHint(o)?1:.62,(23-o.z+d)/6);ellipse(a,565,45,45,!o.high&&o.z-d<speedHint(o)?'#00885b':o.rail?'#007f73':o.high?'#046e88ed':'#c73b18e8');g.fillStyle='white';g.font='bold 52px Arial';g.textAlign='center';g.fillText(o.high?'↓':'↑',a,582);if(o.rail){g.fillStyle=o.z-d<speedHint(o)?'#007b4e':'#073a49';g.fillRect(a-61,462,122,55);g.fillStyle='#ffda73';g.font='bold 34px Arial';g.fillText(o.z-d<speedHint(o)?'انط':(faris||chef?'ممر':'سور'),a,502)}if(o.animal){g.fillStyle='#093049ee';g.fillRect(a-80,471,160,44);g.font='bold 28px Arial';g.fillStyle='#fff3c1';g.fillText(species().name,a,503);g.fillText(o.dir>0?'→':'←',a+o.dir*60,503)}g.globalAlpha=1}
+ for(let o of danger){if(!o||o.z-d>=speedHint(o)*1.45)continue;let a=450+laneWidthNow()*o.L;if(o.L===l&&act===(o.high?'slide':'jump')&&o.z-d<speedHint(o))continue;g.globalAlpha=Math.min(o.z-d<speedHint(o)?1:.62,(23-o.z+d)/6);ellipse(a,565,45,45,!o.high&&o.z-d<speedHint(o)?'#00885b':o.rail?'#007f73':o.high?'#046e88ed':'#c73b18e8');g.fillStyle='white';g.font='bold 52px Arial';g.textAlign='center';g.fillText(o.high?'↓':'↑',a,582);if(o.rail){g.fillStyle=o.z-d<speedHint(o)?'#007b4e':'#073a49';g.fillRect(a-61,462,122,55);g.fillStyle='#ffda73';g.font='bold 34px Arial';g.fillText(o.z-d<speedHint(o)?'انط':(faris||chef?'ممر':'سور'),a,502)}if(o.animal){g.fillStyle='#093049ee';g.fillRect(a-80,471,160,44);g.font='bold 28px Arial';g.fillStyle='#fff3c1';g.fillText(species().name,a,503);g.fillText(o.dir>0?'→':'←',a+o.dir*60,503)}g.globalAlpha=1}
 if(flash>0){g.fillStyle='#fff4aa';g.font='bold 44px Arial';g.textAlign='center';g.fillText('+1 ★',X,580+flash*100)}}
 g.restore()}
 // Use actual frame intervals rather than guessing performance from device type.
