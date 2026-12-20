@@ -1,27 +1,15 @@
 // Draw every surface feature in metres using the same perspective as the obstacles.
 const turns=[[645,810],[612,785],[599,738],[613,735],[621,796],[620,873],[625,868],[626,830],[585,751],[635,764],[628,818],[649,751],[587,748],[620,811],[598,735],[658,737],[618,680],[624,734],[645,687],[625,743],[633,748],[618,760],[612,772],[616,758]];
 function cameraZoom(){return 1+.11*(1-Math.exp(-d/55))+.145*d/750}
-// Curved-track stages: the whole world layer swings as the rider advances, so the
-// road bends and the camera leans into the turn instead of staring down a straight lane.
-const curves={21:{len:330,turn:.075,pan:22,amp:120},23:{len:420,turn:.05,pan:14,amp:70}};
-function curveAt(id){return curves[id]||null}
 function camera(){
  const [cx,cy]=turns[level],zoom=cameraZoom();
  // Steady advance toward the vanishing point, independent of steering.
- g.save();g.translate(cx/1.8,cy/1.8);g.scale(zoom,zoom);g.translate(-cx/1.8,-cy/1.8);
- const cv=curveAt(level);
- if(cv&&mode==='play'){
-  const ph=d/cv.len*Math.PI*2,ease=Math.min(1,d/60);
-  const rot=Math.sin(ph)*cv.turn*ease,pan=Math.sin(ph)*cv.pan*ease;
-  g.translate(250+pan,640);g.rotate(rot);g.translate(-250,-640)
- }
+ g.save();g.translate(cx/1.8,cy/1.8);g.scale(zoom,zoom);g.translate(-cx/1.8,-cy/1.8)
 }
 const roadDepth=52;
 function proj(z,L){
  const [vx,vy]=turns[level],s=Math.max(0,1-z/roadDepth)/(1+z/10),f=Math.max(0,1-s);
- const bend=(level===0||level>=7?1.15:1.94),cv=curveAt(level);
- const sway=cv?cv.amp*(Math.sin((d+z)/cv.len*Math.PI*2)-Math.sin(d/cv.len*Math.PI*2)):0;
- const cx=450+(vx-450)*(s>1&&(level===0||level>=7)?-.7*(s-1):Math.pow(f,bend))+(-14*x+3.6*Math.sin(.04*d))*f+sway*f;
+ const bend=(level===0||level>=7?1.15:1.94),cx=450+(vx-450)*(s>1&&(level===0||level>=7)?-.7*(s-1):Math.pow(f,bend))+(-14*x+3.6*Math.sin(.04*d))*f;
  return [cx+laneWidthNow()*L*s*(1+.17*f),vy+(1427-vy)*s-85*Math.max(0,1-d/16)**2*(1-s),s]
 }
 function stripe(a,b,lane,half,color){
