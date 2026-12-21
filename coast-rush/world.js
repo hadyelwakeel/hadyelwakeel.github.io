@@ -112,6 +112,50 @@ for(let dir of [-1,1]){
  arrow.setAttribute('aria-label',dir<0?'الدولة السابقة':'الدولة التالية');
  arrow.textContent=dir<0?'‹':'›';arrow.onclick=()=>shiftCountry(dir)
 }
+
+/* city row: finger-drag slider with momentum + snap */
+let cDrag=null,cVel=0,cRaf=0,cMoved=0;
+function cityCenterOf(b){const pr=cities.getBoundingClientRect(),cr=b.getBoundingClientRect();return (cr.left-pr.left)-(pr.width-cr.width)/2}
+function cityScrollBy(d){cities.scrollLeft+=d}
+function cityStop(){if(cRaf)cancelAnimationFrame(cRaf);cRaf=0}
+function citySnap(){
+ const cards=[...cities.querySelectorAll('.city')].filter(b=>!b.hidden);
+ let best=null,bd=1e9;
+ cards.forEach(b=>{const d=Math.abs(cityCenterOf(b));if(d<bd){bd=d;best=b}});
+ if(best&&bd>1){const d=cityCenterOf(best);
+  try{cities.scrollTo({left:cities.scrollLeft+d,behavior:'smooth'})}catch(_){cityScrollBy(d)}}
+}
+function cityGlide(v){
+ cityStop();
+ const step=()=>{cityScrollBy(v);v*=0.95;
+  if(Math.abs(v)<0.5){cRaf=0;citySnap();return}
+  cRaf=requestAnimationFrame(step)};
+ cRaf=requestAnimationFrame(step);
+}
+cities.addEventListener('pointerdown',e=>{
+ if(e.pointerType==='mouse'&&e.button!==0)return;
+ cityStop();cMoved=0;cVel=0;
+ cDrag={x:e.clientX,sl:cities.scrollLeft,t:performance.now()};
+ try{cities.setPointerCapture(e.pointerId)}catch(_){}
+},{passive:true});
+cities.addEventListener('pointermove',e=>{
+ if(!cDrag)return;
+ const dx=e.clientX-cDrag.x,now=performance.now(),dt=Math.max(8,now-cDrag.t);
+ cMoved=Math.max(cMoved,Math.abs(dx));
+ cities.scrollLeft=cDrag.sl-dx;
+ cVel=-dx/dt*16;
+ cDrag.x=e.clientX;cDrag.t=now;
+},{passive:true});
+const cityEnd=e=>{
+ if(!cDrag)return;
+ const v=cVel;cDrag=null;
+ if(Math.abs(v)>0.6)cityGlide(v);else citySnap();
+};
+cities.addEventListener('pointerup',cityEnd,{passive:true});
+cities.addEventListener('pointercancel',()=>{cDrag=null;citySnap()},{passive:true});
+cities.addEventListener('click',e=>{if(cMoved>8){e.stopPropagation();e.preventDefault()}},true);
+cities.addEventListener('dragstart',e=>e.preventDefault());
+cities.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)>Math.abs(e.deltaY)){cityStop();cities.scrollLeft+=e.deltaX}},{passive:true});
 const title=part(pad,'atlasTitle');
 function focusMap(){
  if(gmap&&gmap.refresh)gmap.refresh();
@@ -136,6 +180,9 @@ function focusMap(){
    b.querySelector('span').textContent=(records[i]===750?'✓ ':open?'':'🔒 ')+route[i][1];
    b.setAttribute('aria-current',String(i===level))
  });
+ const cur=markers[level];
+ if(cur&&!cur.hidden){const centre=()=>{const d=cityCenterOf(cur);if(Math.abs(d)>1){cityStop();cityScrollBy(d)}};
+  centre();requestAnimationFrame(centre);setTimeout(centre,140)}
  const locked=level>unlocked&&!practice;
  title.innerHTML='<b>'+route[level][0]+'</b><span>•  '+arNum(stagesOf(route[level][0]).length)+' مدن</span>';
  if(gmap){const cn=route[level][0];gmap.setSelected(cn);if(changed)gmap.focus(globeCountries.find(c=>c.name===cn)?.lon||0)}

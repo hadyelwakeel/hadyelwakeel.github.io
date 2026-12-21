@@ -95,7 +95,10 @@
  border:.3cqw solid #f0c07188;border-radius:5cqw;padding:1.1cqw 3.6cqw;display:flex;gap:1.5cqw;align-items:center;font-size:4.4cqw;box-shadow:0 1cqw 2.4cqw #0009}
 .globeview .atlasTitle b{font:bold 4.6cqw Arial;color:#ffe6b8}
 .globeview .atlasTitle span{font:3cqw Arial;color:#ffd79a;opacity:.9}
-.globeview .cities{inset:auto 0 2.5%;z-index:6;justify-content:flex-start;overflow-x:auto;gap:2cqw;padding:0 3cqw 1cqw;scrollbar-width:none}
+.globeview .cities{inset:auto 0 2.5%;z-index:6;justify-content:flex-start;overflow-x:auto;overflow-y:hidden;gap:2cqw;padding:0 6cqw 1cqw;scrollbar-width:none;
+ touch-action:none;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;
+ -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 5cqw,#000 calc(100% - 5cqw),transparent 100%);
+ mask-image:linear-gradient(90deg,transparent 0,#000 5cqw,#000 calc(100% - 5cqw),transparent 100%)}
 .globeview .cities::-webkit-scrollbar{display:none}
 .globeview .city[hidden],.globeview .cities.saudi .city[hidden]{display:none}
 .globeview .city,.globeview .cities.saudi .city{flex:0 0 auto;width:26cqw;min-width:0;padding:0;border-radius:2.6cqw;overflow:hidden;
